@@ -1,0 +1,10 @@
+services:
+  aws:
+    build: .
+    image: invest-aws
+    init: true
+    read_only: true
+    network_mode: none      # 지금은 네트워크를 쓰지 않음. API를 호출하게 되면 이 줄을 지울 것
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
